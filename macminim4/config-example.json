@@ -1,0 +1,202 @@
+{
+  "$schema": "https://openclaw.ai/config.schema.json",
+  "version": "2026.2.6",
+  
+  "agent": {
+    "name": "Moltbot",
+    "description": "Mac Mini M4 专用 AI 助手",
+    "defaultModel": "claude-3-5-sonnet-20241022",
+    "fallbackModel": "gpt-4o",
+    "memoryEnabled": true,
+    "maxContextTokens": 128000,
+    "maxMemorySize": "10GB",
+    "language": "zh-CN",
+    "timezone": "Asia/Shanghai"
+  },
+  
+  "system": {
+    "autoStart": true,
+    "logLevel": "info",
+    "dataDirectory": "~/.openclaw",
+    "tempDirectory": "~/.openclaw/temp",
+    "maxLogSize": "100MB",
+    "maxLogFiles": 5
+  },
+  
+  "appleSilicon": {
+    "optimizeForM4": true,
+    "useANE": true,
+    "memoryPressure": "balanced",
+    "cpuPreference": "efficiency",
+    "gpuAcceleration": true
+  },
+  
+  "models": {
+    "anthropic": {
+      "enabled": true,
+      "apiKey": "${ANTHROPIC_API_KEY}",
+      "defaultModel": "claude-3-5-sonnet-20241022",
+      "availableModels": [
+        "claude-3-5-sonnet-20241022",
+        "claude-3-5-haiku-20241022",
+        "claude-3-opus-20240229"
+      ]
+    },
+    "openai": {
+      "enabled": true,
+      "apiKey": "${OPENAI_API_KEY}",
+      "defaultModel": "gpt-4o",
+      "availableModels": [
+        "gpt-4o",
+        "gpt-4o-mini",
+        "gpt-4-turbo"
+      ]
+    },
+    "ollama": {
+      "enabled": true,
+      "baseUrl": "http://localhost:11434",
+      "defaultModel": "llama3.2",
+      "localModels": [
+        "llama3.2",
+        "mistral",
+        "qwen2.5"
+      ]
+    }
+  },
+  
+  "channels": {
+    "web": {
+      "enabled": true,
+      "port": 3000,
+      "host": "127.0.0.1",
+      "cors": {
+        "enabled": true,
+        "origins": ["http://localhost:3000"]
+      }
+    },
+    "api": {
+      "enabled": true,
+      "port": 8080,
+      "host": "127.0.0.1",
+      "rateLimit": {
+        "enabled": true,
+        "maxRequests": 100,
+        "windowMs": 60000
+      }
+    },
+    "telegram": {
+      "enabled": false,
+      "botToken": "${TELEGRAM_BOT_TOKEN}",
+      "webhookUrl": "${TELEGRAM_WEBHOOK_URL}",
+      "allowedUsers": []
+    },
+    "discord": {
+      "enabled": false,
+      "botToken": "${DISCORD_BOT_TOKEN}",
+      "guildId": "${DISCORD_GUILD_ID}"
+    },
+    "imessage": {
+      "enabled": false,
+      "handle": "${IMESSAGE_HANDLE}",
+      "autoReply": true
+    }
+  },
+  
+  "security": {
+    "sandboxEnabled": true,
+    "approvalRequired": true,
+    "autoApproveSafeCommands": false,
+    "blockedCommands": [
+      "rm -rf /",
+      "sudo",
+      "chmod -R 777"
+    ],
+    "allowedDirectories": [
+      "~/Documents",
+      "~/Downloads",
+      "~/.openclaw"
+    ],
+    "maxExecutionTime": 300,
+    "maxFileSize": "100MB"
+  },
+  
+  "memory": {
+    "enabled": true,
+    "storageType": "file",
+    "storagePath": "~/.openclaw/memory",
+    "maxSize": "10GB",
+    "compression": true,
+    "encryption": false,
+    "retentionDays": 365,
+    "autoCleanup": true
+  },
+  
+  "tools": {
+    "filesystem": {
+      "enabled": true,
+      "read": true,
+      "write": true,
+      "delete": false,
+      "allowedExtensions": [".txt", ".md", ".json", ".csv", ".pdf"]
+    },
+    "shell": {
+      "enabled": true,
+      "timeout": 60,
+      "maxOutputSize": "10MB",
+      "blockedCommands": ["rm -rf", "sudo", "dd"]
+    },
+    "browser": {
+      "enabled": true,
+      "headless": true,
+      "timeout": 30,
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"
+    },
+    "search": {
+      "enabled": true,
+      "provider": "brave",
+      "apiKey": "${BRAVE_API_KEY}",
+      "maxResults": 10
+    }
+  },
+  
+  "notifications": {
+    "enabled": true,
+    "desktop": true,
+    "sound": false,
+    "onError": true,
+    "onComplete": false
+  },
+  
+  "logging": {
+    "level": "info",
+    "format": "json",
+    "output": "file",
+    "file": "~/.openclaw/logs/openclaw.log",
+    "maxSize": "100MB",
+    "maxFiles": 5,
+    "console": false
+  },
+  
+  "performance": {
+    "maxConcurrentRequests": 5,
+    "requestTimeout": 60000,
+    "cacheEnabled": true,
+    "cacheSize": "1GB",
+    "cacheTTL": 3600,
+    "compressionEnabled": true
+  },
+  
+  "updates": {
+    "autoCheck": true,
+    "autoUpdate": false,
+    "channel": "stable",
+    "checkInterval": "24h"
+  },
+  
+  "custom": {
+    "welcomeMessage": "你好！我是你的 Mac Mini M4 AI 助手。",
+    "systemPrompt": "你是一个运行在 Mac Mini M4 上的 AI 助手，专注于提供高效、准确的帮助。",
+    "theme": "auto",
+    "language": "zh-CN"
+  }
+}
